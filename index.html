@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!--
+    Student Performance Predictor - Input Form
+    Subjects: DSBDA (Predictive Modeling) + WT (HTML Forms & Client-Side Validation)
+    Description: Accepts student academic inputs and validates before POST submission.
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Student Performance Predictor - DSBDA &amp; WT Mini Project. Enter marks and attendance to predict academic outcome.">
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Page Header -->
+    <header class="header">
+      <span class="header__icon">🎓</span>
+      <h1 class="header__title">Student Performance Predictor</h1>
+      <p class="header__subtitle">DSBDA + WT Mini Project &mdash; Predictive Classification</p>
+    </header>
+
+    <!-- Main Form Card -->
+    <div class="card">
+      <h2 class="card__title">📝 Enter Academic Details</h2>
+
+      <!-- Server-side error banner (populated via PHP session redirect) -->
+      <div id="server-error" class="alert alert-error" style="display: none;"></div>
+
+      <form id="prediction-form" action="predict.php" method="POST" novalidate>
+
+        <!-- Maths Marks -->
+        <div class="form-group">
+          <label for="maths">Maths <span class="hint">(0 – 100)</span></label>
+          <input type="number" id="maths" name="maths" min="0" max="100" step="1" placeholder="e.g. 72" required>
+          <p class="error-text" id="maths-error">Please enter a valid number between 0 and 100.</p>
+        </div>
+
+        <!-- Science Marks -->
+        <div class="form-group">
+          <label for="science">Science <span class="hint">(0 – 100)</span></label>
+          <input type="number" id="science" name="science" min="0" max="100" step="1" placeholder="e.g. 65" required>
+          <p class="error-text" id="science-error">Please enter a valid number between 0 and 100.</p>
+        </div>
+
+        <!-- English Marks -->
+        <div class="form-group">
+          <label for="english">English <span class="hint">(0 – 100)</span></label>
+          <input type="number" id="english" name="english" min="0" max="100" step="1" placeholder="e.g. 80" required>
+          <p class="error-text" id="english-error">Please enter a valid number between 0 and 100.</p>
+        </div>
+
+        <!-- Attendance Percentage -->
+        <div class="form-group">
+          <label for="attendance">Attendance % <span class="hint">(0 – 100)</span></label>
+          <input type="number" id="attendance" name="attendance" min="0" max="100" step="1" placeholder="e.g. 85"
+            required>
+          <p class="error-text" id="attendance-error">Please enter a valid percentage between 0 and 100.</p>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary" id="submit-btn">🔍 Predict Performance</button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Student Performance Predictor &copy; 2026 &mdash; DSBDA &amp; WT Mini Project</p>
+    </footer>
+
+  </div>
+
+  <!-- Client-Side Validation Script (WT: JavaScript form validation) -->
+  <script>
+    /**
+     * Client-Side Form Validation
+     * WT Concept: JavaScript input validation before server-side processing.
+     * Validates all 4 fields are numeric, required, and within 0-100 range.
+     */
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('prediction-form');
+      const fields = ['maths', 'science', 'english', 'attendance'];
+
+      /**
+       * Validates a single input field.
+       * @param {string} fieldId - The ID of the input element.
+       * @returns {boolean} True if valid, false otherwise.
+       */
+      function validateField(fieldId) {
+        const input = document.getElementById(fieldId);
+        const errorEl = document.getElementById(fieldId + '-error');
+        const value = input.value.trim();
+
+        // Check: required, numeric, within range 0-100
+        const isValid = value !== '' &&
+          !isNaN(value) &&
+          Number(value) >= 0 &&
+          Number(value) <= 100 &&
+          Number.isInteger(Number(value));
+
+        if (!isValid) {
+          input.classList.add('input-error');
+          errorEl.classList.add('visible');
+        } else {
+          input.classList.remove('input-error');
+          errorEl.classList.remove('visible');
+        }
+
+        return isValid;
+      }
+
+      // Real-time validation on blur (when user leaves a field)
+      fields.forEach(function (fieldId) {
+        document.getElementById(fieldId).addEventListener('blur', function () {
+          validateField(fieldId);
+        });
+
+        // Clear error state on focus
+        document.getElementById(fieldId).addEventListener('focus', function () {
+          this.classList.remove('input-error');
+          document.getElementById(fieldId + '-error').classList.remove('visible');
+        });
+      });
+
+      // Form submission validation
+      form.addEventListener('submit', function (e) {
+        let allValid = true;
+
+        fields.forEach(function (fieldId) {
+          if (!validateField(fieldId)) {
+            allValid = false;
+          }
+        });
+
+        // Prevent submission if any field is invalid
+        if (!allValid) {
+          e.preventDefault();
+        }
+      });
+
+      // Display server-side error if redirected back with ?error param
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('error')) {
+        const errorBanner = document.getElementById('server-error');
+        errorBanner.textContent = '⚠️ ' + decodeURIComponent(urlParams.get('error'));
+        errorBanner.style.display = 'flex';
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

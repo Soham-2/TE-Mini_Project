@@ -1,0 +1,38 @@
+============================================================
+DSBDA Mini Project - Model Training Report
+============================================================
+
+Dataset Size: 500 students
+Train/Test Split: 400/100 (80/20)
+Model: Logistic Regression (multinomial, lbfgs)
+Accuracy: 92.00%
+
+Class Distribution:
+  Pass: 189
+  Conditional Pass: 179
+  Fail: 132
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        Pass       0.97      0.84      0.90        38
+ Conditional       0.83      0.97      0.90        36
+        Fail       1.00      0.96      0.98        26
+
+    accuracy                           0.92       100
+   macro avg       0.93      0.93      0.93       100
+weighted avg       0.93      0.92      0.92       100
+
+Confusion Matrix:
+[[32  6  0]
+ [ 1 35  0]
+ [ 0  1 25]]
+
+Feature Scaling (StandardScaler):
+  Means: [54.72 54.79 61.31 69.89]
+  Stds:  [19.29 17.66 15.04 17.06]
+
+Model Coefficients:
+  Pass: [0.2776 0.3008 0.3176 4.7865], intercept: 0.2235
+  Conditional: [-0.0733 -0.1066 -0.0781  0.5492], intercept: 1.7631
+  Fail: [-0.2043 -0.1942 -0.2396 -5.3357], intercept: -1.9866
